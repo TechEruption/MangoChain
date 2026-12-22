@@ -45,6 +45,32 @@ Stop everything with `Ctrl+C`. The local chain starts empty on every run (it liv
 6. Open any order and look at **History**: every step with who did it, the block number and the transaction.
 7. Log in as `admin` → **Network** → take validators offline and try another action. With 3 or more down, the transaction is rejected.
 
+## Put it online
+
+The website and the server are hosted separately. The server (API + local blockchain) must run as a continuous program, so it goes on **Render**. The website is static, so it goes on **Netlify**.
+
+### 1. Server on Render
+1. Push this repo to GitHub.
+2. In Render choose **New → Blueprint**, pick this repo. Render reads [render.yaml](render.yaml) and creates the web service `mango-chain-api`.
+3. When asked, enter:
+   * `APP_PASSWORD`: the password for all six accounts (choose a strong one)
+   * `CORS_ORIGIN`: your Netlify address, for example `https://your-site.netlify.app` (you can fill it in after step 2 below, then redeploy). Leave empty to allow any site.
+   * `JWT_SECRET` is generated for you.
+4. Wait for the deploy. Open `https://<your-service>.onrender.com/api/health`. It should show `"ok":true`.
+
+The service builds with `npm run setup:server`, compiles the contract, then `node scripts/start-prod.js` starts the chain, deploys the contract and starts the API on the port Render gives it.
+
+### 2. Website on Netlify
+1. In Netlify choose **Add new site → Import from Git** and pick this repo. [netlify.toml](netlify.toml) sets the folder, build command and output.
+2. Add the environment variable `VITE_API_URL` = your Render address (no trailing slash), then deploy.
+3. Copy the Netlify address into `CORS_ORIGIN` on Render and redeploy the service.
+
+### Things to know
+* The chain lives in memory. **Whenever the Render service restarts or sleeps (the free plan sleeps after about 15 minutes idle), all orders are lost.** A paid always-on instance avoids the sleeping but not restarts.
+* The first request after a sleep takes about a minute while the chain starts again.
+* The accounts use public Hardhat test keys and the money is test money. Never put real funds on it.
+* Try the server start locally (PowerShell): `npm run setup:server`, then `$env:PORT=4000; node scripts/start-prod.js`.
+
 ## Tests
 
 ```powershell
@@ -65,7 +91,7 @@ npm test
 | `frontend/` | React app (Vite) |
 | `tests/` | End-to-end tests |
 | `shared/` | Stakeholder list used by the deploy script and the backend |
-| `scripts/` | `dev.js` (run everything), `setup.js` |
+| `scripts/` | `dev.js` (run everything locally), `start-prod.js` (server start on Render), `setup.js` |
 | `docs/` | Architecture notes |
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how every part of the thesis maps to code, and which parts differ from the thesis and why.

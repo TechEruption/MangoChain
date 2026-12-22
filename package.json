@@ -5,6 +5,8 @@
   "description": "Blockchain-enabled mango pulp supply chain (escrow, quality, shipment monitoring, RBAC)",
   "scripts": {
     "setup": "node scripts/setup.js",
+    "setup:server": "node scripts/setup.js server",
+    "start": "node scripts/start-prod.js",
     "chain": "node network/start-chain.js",
     "deploy": "npm --prefix chaincode run deploy",
     "backend": "npm --prefix backend start",

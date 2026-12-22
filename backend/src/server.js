@@ -11,7 +11,7 @@ const store = require("./store");
 const { users, userByName, contractFor, send, explain, provider, validators } = chain;
 
 const app = express();
-app.use(cors());
+app.use(cors(config.CORS_ORIGIN ? { origin: config.CORS_ORIGIN.split(",").map((o) => o.trim().replace(/\/$/, "")) } : undefined));
 app.use(express.json({ limit: "200kb" }));
 
 // ---------------------------------------------------------------------------------------

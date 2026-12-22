@@ -12,5 +12,7 @@ module.exports = {
   DEPLOYMENT_FILE: process.env.DEPLOYMENT_FILE || path.join(__dirname, "..", "..", "chaincode", "deployments", "localhost.json"),
   PARTICIPANTS_FILE: path.join(__dirname, "..", "..", "shared", "participants.json"),
   OFFCHAIN_FILE: process.env.OFFCHAIN_FILE || path.join(__dirname, "..", "data", "offchain.json"),
+  // Comma-separated website addresses allowed to call the API (e.g. your Netlify site). Empty = any site.
+  CORS_ORIGIN: process.env.CORS_ORIGIN || "",
   VALIDATOR_COUNT: 5,
 };

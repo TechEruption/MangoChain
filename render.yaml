@@ -1,0 +1,18 @@
+# Render blueprint: the API and the local chain run together in one web service.
+services:
+  - type: web
+    name: mango-chain-api
+    runtime: node
+    plan: free
+    buildCommand: npm run setup:server && npm --prefix chaincode run compile
+    startCommand: node scripts/start-prod.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_PASSWORD
+        sync: false          # you type this in the Render dashboard
+      - key: CORS_ORIGIN
+        sync: false          # your Netlify address, e.g. https://your-site.netlify.app
