@@ -1,0 +1,17 @@
+{
+  "name": "mango-chain-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express API between the React UI and the smart contracts",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "ethers": "^6.13.4",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

@@ -1,0 +1,8 @@
+[
+  { "username": "admin",        "label": "Network Administrator", "role": "Admin",        "accountIndex": 0 },
+  { "username": "manufacturer", "label": "Manufacturer",         "role": "Manufacturer", "accountIndex": 1 },
+  { "username": "importer",     "label": "Importer",             "role": "Importer",     "accountIndex": 2 },
+  { "username": "inspector",    "label": "Inspection Agency",    "role": "Inspector",    "accountIndex": 3 },
+  { "username": "shipper",      "label": "Shipping Company",     "role": "Shipper",      "accountIndex": 4 },
+  { "username": "bank",         "label": "Bank",                 "role": "Bank",         "accountIndex": 5 }
+]

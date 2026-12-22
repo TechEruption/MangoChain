@@ -1,0 +1,16 @@
+{
+  "name": "mango-chain-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Solidity smart contracts + local blockchain tooling for the mango pulp supply chain",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.js --network localhost"
+  },
+  "devDependencies": {
+    "hardhat": "^2.22.17",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0"
+  }
+}
